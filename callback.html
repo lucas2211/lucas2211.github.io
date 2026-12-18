@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MFC — autorização</title>
+<style>
+ body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:640px;margin:56px auto;padding:0 20px;line-height:1.6;color:#1c1c1c}
+ code{display:block;word-break:break-all;background:#f2f4f7;padding:14px;border-radius:8px;font-size:15px}
+ button{margin-top:12px;padding:10px 18px;border:0;border-radius:8px;background:#121826;color:#fff;font-size:15px;cursor:pointer}
+ .erro{color:#b42318}
+</style>
+</head>
+<body>
+<h1>MFC</h1>
+<div id="out">Lendo a autorização…</div>
+<script>
+(function(){
+  var p=new URLSearchParams(location.search), out=document.getElementById('out');
+  var code=p.get('code'), state=p.get('state')||'', err=p.get('error');
+  if(err){
+    out.innerHTML='<p class="erro">A autorização não foi concluída: '+(p.get('error_description')||err).replace(/</g,'&lt;')+'</p>';
+    return;
+  }
+  if(!code){ out.innerHTML='<p>Esta página só é usada durante o login do MFC.</p>'; return; }
+  out.innerHTML='<p>Autorizado. Copie o código abaixo e cole no painel do MFC:</p><code id="c"></code><button id="b">Copiar código</button>'+
+    '<p><small>Authorized. Copy this code and paste it into the MFC panel. It expires in a few minutes.</small></p>';
+  var paste=code+'|'+state;
+  document.getElementById('c').textContent=paste;
+  document.getElementById('b').onclick=function(){
+    navigator.clipboard.writeText(paste).then(function(){document.getElementById('b').textContent='Copiado ✓';});
+  };
+})();
+</script>
+</body>
+</html>
